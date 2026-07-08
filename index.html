@@ -121,6 +121,30 @@
           </div>
         </div>
       </section>
+
+      <div class="modal-overlay hidden" id="profileModal" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+          <button type="button" class="modal-close" aria-label="Close modal">×</button>
+          <div class="modal-header">
+            <h3 id="profileModalTitle">About Sherwin O. Madrona</h3>
+            <p class="modal-subtitle">A quick profile with background and strengths.</p>
+          </div>
+          <div class="modal-body">
+            <img src="igp.png" alt="Sherwin O. Madrona" class="avatar-image modal-avatar" />
+            <div>
+              <p>Java Enthusiast • Student • Lifelong Learner</p>
+              <ul>
+                <li>Focused on clean logic</li>
+                <li>Enjoys building practical solutions</li>
+                <li>Always open to new challenges</li>
+              </ul>
+              <p class="lead">
+                I’m a Computer Science student with a deep interest in problem-solving and software development. My journey is shaped by curiosity, persistence, and a desire to make technology that feels useful and intuitive.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
     </main>
 
     <footer class="footer" id="contact">
@@ -145,5 +169,37 @@
       </div>
       <a href="mailto:sherwinmadrona@example.com" class="btn btn-primary">Contact Me</a>
     </footer>
+    <script>
+      const modal = document.getElementById("profileModal");
+      const heroCard = document.querySelector(".hero-card.about-card");
+      const closeModalBtn = document.querySelector(".modal-close");
+
+      const closeModal = () => {
+        if (!modal) return;
+        modal.classList.add("hidden");
+        modal.setAttribute("aria-hidden", "true");
+      };
+
+      const openModal = () => {
+        if (!modal) return;
+        modal.classList.remove("hidden");
+        modal.setAttribute("aria-hidden", "false");
+      };
+
+      heroCard?.addEventListener("click", openModal);
+      closeModalBtn?.addEventListener("click", closeModal);
+
+      modal?.addEventListener("click", (event) => {
+        if (event.target === modal) {
+          closeModal();
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && modal && !modal.classList.contains("hidden")) {
+          closeModal();
+        }
+      });
+    </script>
   </body>
 </html>
